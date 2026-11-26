@@ -1,0 +1,6 @@
+# 统一按 CRLF 检出，保证任何机器上重建出的 index.html 都与线上逐字节一致
+* text=auto eol=crlf
+
+# 二进制资源不做换行转换
+*.png binary
+*.jpg binary
