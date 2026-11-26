@@ -1,0 +1,591 @@
+{
+  "project": "MMDYBK 242 篇全量分类分析",
+  "stage": "第一阶段：全量本地分类分析",
+  "status": "complete-draft",
+  "version": "1.1-draft",
+  "generatedAt": "2026-10-25",
+  "scope": {
+    "selectedFile": "MMDYBK-已选清单-242篇.xlsx",
+    "total": 242,
+    "uniqueSeq": 242,
+    "platforms": {
+      "B站": 239,
+      "简书": 3
+    },
+    "seqRange": [
+      4,
+      528
+    ]
+  },
+  "inputs": {
+    "snapshotAt": "2026-10-25T09:45:23.777Z",
+    "paths": {
+      "selected": "D:\\千问\\Qoder\\MMD相关\\MMDYBK-已选清单-242篇.xlsx",
+      "data": "D:\\千问\\Qoder\\MMD相关\\.mmdybk-xlsx-tools\\work\\data.json",
+      "dump": "D:\\千问\\Qoder\\MMD相关\\.mmdybk-xlsx-tools\\work\\selected-dump.json",
+      "sample": "D:\\千问\\Qoder\\MMD相关\\MMDYBK-分类审阅-离线样张\\data.js",
+      "docs": "D:\\千问\\Qoder\\MMD相关\\MMDYBK-main\\docs",
+      "hashes": {
+        "MMDYBK-已选清单-242篇.xlsx": "d5bb30e369166c655f995cfefe8987026aa00180ef82b5083be22f67140b4f2d",
+        "MMDYBK-选稿表.xlsx": "0fc8672033943d5f43d6c328f258dee62f6744646fcd524d04861d18073a84b6",
+        "MMDYBK-教程目录.xlsx": "1d17db55410792992cf95d65b92e75568b617e028c6b4437c3b2bf089a853f45",
+        ".mmdybk-xlsx-tools/work/data.json": "e81d4d9a1a26409dfbf6e62c424cb92c1530f3cb9e1926236e13b6a4c2f5f1c2",
+        ".mmdybk-xlsx-tools/work/selected-dump.json": "fad2b58ff78795c02693ce26496584a843552ecfbd5537c3fdc0e5eab535f3f2",
+        "MMDYBK-分类审阅-离线样张/data.js": "1f80bdcbf6c8eed02782a749d5f33e43180816b0c1cce7d522e783dc1bd8853a"
+      }
+    },
+    "hashes": {
+      "MMDYBK-已选清单-242篇.xlsx": "d5bb30e369166c655f995cfefe8987026aa00180ef82b5083be22f67140b4f2d",
+      "MMDYBK-选稿表.xlsx": "0fc8672033943d5f43d6c328f258dee62f6744646fcd524d04861d18073a84b6",
+      "MMDYBK-教程目录.xlsx": "1d17db55410792992cf95d65b92e75568b617e028c6b4437c3b2bf089a853f45",
+      ".mmdybk-xlsx-tools/work/data.json": "e81d4d9a1a26409dfbf6e62c424cb92c1530f3cb9e1926236e13b6a4c2f5f1c2",
+      ".mmdybk-xlsx-tools/work/selected-dump.json": "fad2b58ff78795c02693ce26496584a843552ecfbd5537c3fdc0e5eab535f3f2",
+      "MMDYBK-分类审阅-离线样张/data.js": "1f80bdcbf6c8eed02782a749d5f33e43180816b0c1cce7d522e783dc1bd8853a"
+    },
+    "hashChecks": [
+      {
+        "name": "MMDYBK-已选清单-242篇.xlsx",
+        "expected": "d5bb30e369166c655f995cfefe8987026aa00180ef82b5083be22f67140b4f2d",
+        "actual": "d5bb30e369166c655f995cfefe8987026aa00180ef82b5083be22f67140b4f2d",
+        "match": true
+      },
+      {
+        "name": "MMDYBK-选稿表.xlsx",
+        "expected": "0fc8672033943d5f43d6c328f258dee62f6744646fcd524d04861d18073a84b6",
+        "actual": "0fc8672033943d5f43d6c328f258dee62f6744646fcd524d04861d18073a84b6",
+        "match": true
+      },
+      {
+        "name": "MMDYBK-教程目录.xlsx",
+        "expected": "1d17db55410792992cf95d65b92e75568b617e028c6b4437c3b2bf089a853f45",
+        "actual": "1d17db55410792992cf95d65b92e75568b617e028c6b4437c3b2bf089a853f45",
+        "match": true
+      },
+      {
+        "name": ".mmdybk-xlsx-tools/work/data.json",
+        "expected": "e81d4d9a1a26409dfbf6e62c424cb92c1530f3cb9e1926236e13b6a4c2f5f1c2",
+        "actual": "e81d4d9a1a26409dfbf6e62c424cb92c1530f3cb9e1926236e13b6a4c2f5f1c2",
+        "match": true
+      },
+      {
+        "name": ".mmdybk-xlsx-tools/work/selected-dump.json",
+        "expected": "fad2b58ff78795c02693ce26496584a843552ecfbd5537c3fdc0e5eab535f3f2",
+        "actual": "fad2b58ff78795c02693ce26496584a843552ecfbd5537c3fdc0e5eab535f3f2",
+        "match": true
+      },
+      {
+        "name": "MMDYBK-分类审阅-离线样张/data.js",
+        "expected": "1f80bdcbf6c8eed02782a749d5f33e43180816b0c1cce7d522e783dc1bd8853a",
+        "actual": "1f80bdcbf6c8eed02782a749d5f33e43180816b0c1cce7d522e783dc1bd8853a",
+        "match": true
+      }
+    ],
+    "hashesUnchanged": true,
+    "readOnlyNote": "工作期间仅读取输入；未修改 xlsx、正文库、工具数据、样张或站点。"
+  },
+  "corpus": {
+    "docsRoot": "MMDYBK-main/docs",
+    "docsFound": 242,
+    "missingDocs": 0,
+    "bodyCharsTotal": 379567,
+    "cjkTotal": 217821,
+    "avgBodyChars": 1568,
+    "minBodyChars": 143,
+    "maxBodyChars": 27200,
+    "minSeq": 335,
+    "maxSeq": 525,
+    "textQuality": {
+      "normal": 209,
+      "short": 29,
+      "missing": 4
+    },
+    "readDepth": {
+      "full": 238,
+      "title-only": 4
+    },
+    "readBodyTrue": 238,
+    "duplicateTitles": 0,
+    "titleOnly": [
+      8,
+      381,
+      386,
+      463
+    ],
+    "partialContamination": [
+      166,
+      219,
+      433
+    ],
+    "unusableBodies": [
+      8,
+      381,
+      386,
+      463
+    ],
+    "cleaningFailures": 0
+  },
+  "batches": {
+    "count": 14,
+    "totalArticles": 242,
+    "maxArticlesPerBatch": 20,
+    "maxCharsPerBatch": 38405,
+    "files": [
+      {
+        "no": 1,
+        "file": ".work\\batches\\batch-01.md",
+        "articles": 20,
+        "chars": 25445
+      },
+      {
+        "no": 2,
+        "file": ".work\\batches\\batch-02.md",
+        "articles": 20,
+        "chars": 22977
+      },
+      {
+        "no": 3,
+        "file": ".work\\batches\\batch-03.md",
+        "articles": 20,
+        "chars": 26725
+      },
+      {
+        "no": 4,
+        "file": ".work\\batches\\batch-04.md",
+        "articles": 20,
+        "chars": 37323
+      },
+      {
+        "no": 5,
+        "file": ".work\\batches\\batch-05.md",
+        "articles": 20,
+        "chars": 25616
+      },
+      {
+        "no": 6,
+        "file": ".work\\batches\\batch-06.md",
+        "articles": 20,
+        "chars": 26479
+      },
+      {
+        "no": 7,
+        "file": ".work\\batches\\batch-07.md",
+        "articles": 20,
+        "chars": 23563
+      },
+      {
+        "no": 8,
+        "file": ".work\\batches\\batch-08.md",
+        "articles": 20,
+        "chars": 20628
+      },
+      {
+        "no": 9,
+        "file": ".work\\batches\\batch-09.md",
+        "articles": 20,
+        "chars": 28264
+      },
+      {
+        "no": 10,
+        "file": ".work\\batches\\batch-10.md",
+        "articles": 20,
+        "chars": 37477
+      },
+      {
+        "no": 11,
+        "file": ".work\\batches\\batch-11.md",
+        "articles": 20,
+        "chars": 24212
+      },
+      {
+        "no": 12,
+        "file": ".work\\batches\\batch-12.md",
+        "articles": 18,
+        "chars": 32062
+      },
+      {
+        "no": 13,
+        "file": ".work\\batches\\batch-13.md",
+        "articles": 2,
+        "chars": 38405
+      },
+      {
+        "no": 14,
+        "file": ".work\\batches\\batch-14.md",
+        "articles": 2,
+        "chars": 10391
+      }
+    ]
+  },
+  "classification": {
+    "l1": {
+      "入门": 22,
+      "渲染": 160,
+      "MME": 72,
+      "动画": 13,
+      "静画": 4,
+      "模型": 38,
+      "小工具": 5,
+      "其他": 1
+    },
+    "l2": {
+      "入门/基本知识与操作": 2,
+      "入门/资源索引": 12,
+      "入门/B站文集索引": 4,
+      "入门/其他": 4,
+      "渲染/Ray渲染": 65,
+      "渲染/T_ToonShader": 5,
+      "渲染/msToonCoordinator": 5,
+      "渲染/PAToon": 17,
+      "渲染/A-Toon": 3,
+      "渲染/PS渲": 29,
+      "渲染/ikPolishShader": 4,
+      "渲染/HAToon2": 3,
+      "渲染/MMDStarRail4Fun": 7,
+      "渲染/其他渲染器": 22,
+      "MME/灯光": 4,
+      "MME/发光": 5,
+      "MME/粒子": 10,
+      "MME/阴影": 3,
+      "MME/滤镜": 15,
+      "MME/描边": 2,
+      "MME/雾气": 3,
+      "MME/水面": 5,
+      "MME/MME编写": 7,
+      "MME/其他": 18,
+      "动画/其他": 1,
+      "动画/镜头": 2,
+      "动画/K帧": 10,
+      "静画/静画思路": 4,
+      "模型/PE基础介绍": 4,
+      "模型/PE技巧": 11,
+      "模型/骨骼": 13,
+      "模型/物理": 5,
+      "模型/模型理论解析": 5
+    },
+    "l3": {
+      "渲染/Ray渲染/Ray基础操作": 4,
+      "渲染/Ray渲染/教程与笔记": 31,
+      "渲染/Ray渲染/配方与参考": 30,
+      "渲染/T_ToonShader/配方与参考": 4,
+      "渲染/T_ToonShader/教程与笔记": 1,
+      "渲染/msToonCoordinator/教程与笔记": 4,
+      "渲染/msToonCoordinator/配方与参考": 1,
+      "渲染/PAToon/配方与参考": 10,
+      "渲染/PAToon/教程与笔记": 7,
+      "渲染/A-Toon/教程与笔记": 3,
+      "渲染/PS渲/配方与参考": 19,
+      "渲染/PS渲/教程与笔记": 10,
+      "渲染/ikPolishShader/配方与参考": 1,
+      "渲染/ikPolishShader/教程与笔记": 3,
+      "渲染/HAToon2/教程与笔记": 2,
+      "渲染/HAToon2/配方与参考": 1,
+      "渲染/MMDStarRail4Fun/配方与参考": 6,
+      "渲染/MMDStarRail4Fun/教程与笔记": 1,
+      "渲染/其他渲染器/教程与笔记": 11,
+      "渲染/其他渲染器/配方与参考": 11
+    },
+    "types": {
+      "教程": 177,
+      "目录": 14,
+      "资源": 21,
+      "配方": 81,
+      "案例": 9,
+      "理论": 13
+    },
+    "confidence": {
+      "high": 171,
+      "medium": 135,
+      "low": 9
+    },
+    "categoryStatus": {
+      "approved": 315
+    },
+    "reviewCleared": {
+      "at": "2026-10-26",
+      "total": 39,
+      "breakdown": "23 篇 placeholder → approved；16 篇 其他渲染器 维持分类仅销记；486 锚点覆盖销记但保留 anchorConflict",
+      "seqs": [
+        8,
+        16,
+        31,
+        44,
+        45,
+        47,
+        49,
+        74,
+        77,
+        169,
+        191,
+        193,
+        206,
+        212,
+        218,
+        229,
+        238,
+        240,
+        247,
+        249,
+        291,
+        298,
+        302,
+        307,
+        315,
+        322,
+        341,
+        348,
+        353,
+        357,
+        361,
+        377,
+        381,
+        387,
+        408,
+        466,
+        468,
+        479,
+        486
+      ],
+      "trace": "assignments.jsonl / .csv 各行「分析备注」内含「【用户复核确认 2026-10-26】」段；离线审阅页以该段判定销记"
+    },
+    "mainRenderer": {
+      "Ray": 50,
+      "PowerShader": 24,
+      "PAToon": 8,
+      "T_ToonShader": 5,
+      "ikPolishShader": 4,
+      "msToonCoordinator": 3,
+      "A-Toon": 3,
+      "（未指定/无单一主渲）": 3,
+      "HAToon2": 3,
+      "ExcellentShadow": 2,
+      "AlternativeFull": 2,
+      "SeriousShader": 1,
+      "dGreenerShader": 1,
+      "shsShader": 1,
+      "MangaShader": 1,
+      "TPOShader": 1,
+      "sdPBR": 1,
+      "MMDGenshin": 1,
+      "Waxshader": 1
+    },
+    "anchors": 22,
+    "anchorSamples": [
+      5,
+      20,
+      71,
+      81,
+      82,
+      122,
+      160,
+      193,
+      249,
+      291,
+      299,
+      320,
+      344,
+      354,
+      425,
+      465,
+      486,
+      489,
+      503,
+      516,
+      518,
+      525
+    ],
+    "anchorConflicts": [
+      486
+    ],
+    "proposedGroups": [],
+    "acceptedNewL2": [
+      {
+        "path": "渲染/PAToon",
+        "count": 8,
+        "status": "approved",
+        "seqs": [
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          106,
+          188
+        ]
+      },
+      {
+        "path": "渲染/T_ToonShader",
+        "count": 5,
+        "status": "approved",
+        "seqs": [
+          13,
+          23,
+          24,
+          166,
+          244
+        ]
+      },
+      {
+        "path": "渲染/msToonCoordinator",
+        "count": 3,
+        "status": "approved",
+        "seqs": [
+          35,
+          123,
+          137
+        ]
+      },
+      {
+        "path": "渲染/ikPolishShader",
+        "count": 4,
+        "status": "approved",
+        "seqs": [
+          171,
+          172,
+          225,
+          314
+        ]
+      },
+      {
+        "path": "渲染/A-Toon",
+        "count": 3,
+        "status": "approved",
+        "seqs": [
+          60,
+          73,
+          342
+        ]
+      },
+      {
+        "path": "渲染/HAToon2",
+        "count": 3,
+        "status": "approved",
+        "seqs": [
+          180,
+          181,
+          236
+        ]
+      },
+      {
+        "path": "MME/粒子",
+        "count": 9,
+        "status": "approved",
+        "seqs": [
+          139,
+          316,
+          317,
+          340,
+          346,
+          360,
+          409,
+          410,
+          413
+        ]
+      },
+      {
+        "path": "MME/水面",
+        "count": 5,
+        "status": "approved",
+        "seqs": [
+          351,
+          362,
+          384,
+          386,
+          395
+        ]
+      },
+      {
+        "path": "MME/阴影",
+        "count": 3,
+        "status": "approved",
+        "seqs": [
+          309,
+          329,
+          378
+        ]
+      },
+      {
+        "path": "MME/雾气",
+        "count": 3,
+        "status": "approved",
+        "seqs": [
+          334,
+          338,
+          349
+        ]
+      },
+      {
+        "path": "MME/MME编写",
+        "count": 7,
+        "status": "approved",
+        "seqs": [
+          323,
+          368,
+          400,
+          401,
+          402,
+          403,
+          404
+        ]
+      },
+      "PE基础介绍",
+      "模型解析",
+      "Ray基础操作"
+    ],
+    "acceptedNewL2Count": 14,
+    "placeholderCount": 0,
+    "renderAllHaveL3": true,
+    "noNewL1": true,
+    "formalL1Count": 7,
+    "otherL1Formal": true,
+    "anchorOverrides": [
+      486
+    ],
+    "taxonomyVersion": "1.1-draft",
+    "extensionPolicy": "taxonomy.draft.json#extensionPolicy（新文章→兜底/候选；≥3 篇且有正文证据→proposed；用户确认→approved）"
+  },
+  "deliverables": {
+    "files": [
+      "README.md",
+      "manifest.json",
+      "assignments.jsonl",
+      "assignments.csv",
+      "taxonomy.draft.json",
+      "report.md",
+      "questions.md",
+      "qa.json"
+    ],
+    "sizesBytes": {
+      "README.md": 7769,
+      "manifest.json": 13875,
+      "assignments.jsonl": 270194,
+      "assignments.csv": 171783,
+      "taxonomy.draft.json": 59385,
+      "report.md": 35425,
+      "questions.md": 4844,
+      "qa.json": 36645
+    },
+    "authoritative": "assignments.jsonl",
+    "csvEncoding": "UTF-8 with BOM"
+  },
+  "constraints": {
+    "modifiedXlsx": false,
+    "modifiedSamples": false,
+    "modifiedSite": false,
+    "published": false,
+    "ranWorkbookBuildOrSync": false,
+    "networkUsed": false,
+    "imagesDownloaded": false,
+    "ocrUsed": false,
+    "scopeChanged": false,
+    "workDir": ".work/（临时，不是交付物）"
+  },
+  "notes": [
+    "分类是待审底稿，不是最终定稿；11 个新二级已按用户 2026-10-25 确认转为 approved，proposed 为 0。",
+    "「其他」已确认为正式一级，暂作临时管理；其 3 篇仍为 placeholder，不设二级。",
+    "「其他渲染器」是已批准兜底节点；77、212 明确无主渲，mainRenderer 与 rendererTags 为空，candidateCategory 已说明。",
+    "486 经用户确认由 MME/描边 改为 MME/其他：保留 anchorConflict，新增 anchorOverride；冻结锚点文件、样张与站点均未改动。",
+    "4 篇 title-only（8、381、386、463）正文为页面推荐内容；textQuality=missing 表示没有可用文章正文，不是文件缺失。",
+    "新增「MME编写」二级承接 7 篇 HLSL/MME 编写与开发日志；后续增补规则见 taxonomy.draft.json#extensionPolicy。"
+  ]
+}

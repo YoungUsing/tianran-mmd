@@ -1,0 +1,9 @@
+# 中间产物：每次 make.py 都会重新生成，不进版本库
+MMDYBK-离线审阅页.html
+MMD-个人向学习目录.html
+MMD-个人向学习目录-初音绿.html
+MMD-个人向学习目录-初音绿-深字.html
+
+# Python 缓存
+__pycache__/
+*.pyc

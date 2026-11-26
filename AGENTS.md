@@ -1,0 +1,110 @@
+# AGENTS.md — 给接手这个仓库的 AI
+
+> 用户不懂网页制作，这个站点由 AI 生成。你的改动必须是**可重建**的，
+> 不要留下"改了产物但源没改"的状态。
+
+## 一、这是什么
+
+单页静态站点，**无框架、无 npm、无构建工具链**。
+
+- 线上：https://mmd.nuist.dev （Cloudflare Pages，推 main 自动部署）
+- 内容：315 篇 MMD 教程的分类索引
+- 形态：单个 `index.html`，所有数据内嵌在 `const DATA = {...}` 一长行里
+- 运行环境：浏览器直接打开即可，无后端
+
+## 二、唯一正确的工作方式
+
+```
+改内容 → source/assignments.csv
+改样子 → template.html
+改完   → python make.py
+```
+
+**绝对不要直接编辑 `index.html`。** 它是产物，下次重建会被完整覆盖。
+同理，目录里另外 4 个 `.html` 中间产物也都是产物，已写进 `.gitignore`。
+
+## 三、构建链（5 步，串联，逐级精确字符串替换）
+
+| 步 | 脚本 | 输入 → 输出 | 做了什么 |
+|---|---|---|---|
+| 1 | `build.py` | `source/assignments.csv` + `template.html` → `MMDYBK-离线审阅页.html` | CSV 转 records JSON，替换模板里的 `__DATA__`；写入 `generatedAt` 时间戳 |
+| 2 | `_reskin_landing.py` | 审阅页 → `MMD-个人向学习目录.html` | 审阅页改造成对外发布的目录落地页；把 `_logo96.png`、`_bili_banner.jpg` 转 base64 内嵌 |
+| 3 | `_recolor_miku.py` | 目录页 → `-初音绿.html` | 三处换色：`#1f8a8a→#39C5BB`、`#e4f3f3→#E7F9F7`、`#36b0a8→#6FD8CF` |
+| 4 | `_recolor_miku_dark.py` | 初音绿 → `-初音绿-深字.html` | 把压在绿底上的白字 `#fff` 改成深青 `#04342C`（对比度 2.13:1 → 6.44:1） |
+| 5 | `_add_detail_layer.py` | 深字版 → `index.html` | 注入「细节层」CSS：选中色 / 键盘焦点环 / 减少动效降级 |
+
+`make.py` 是这 5 步的串联入口，任一步失败即中止，不覆盖 `index.html`。
+
+### 各步依赖的文件（删了就跑不通）
+
+- 第 1 步需要 `template.html`（内含且仅含一处 `__DATA__`）与 `source/assignments.csv`
+- 第 2 步需要 `_logo96.png`、`_bili_banner.jpg`
+- 第 3/4/5 步依赖上一步的**固定文件名**产物，文件名不可改
+
+## 四、脆弱点（改之前必读）
+
+第 2、3、4 步全部靠 `assert s.count(frag) == 1` 做**精确字符串匹配**。
+也就是说：
+
+- 只要你动了 `template.html` 里的某段 CSS / HTML，第 2 步的锚点就可能匹配不上而报错；
+- 报错时**不要绕过 assert 把校验删掉**，那会让后续替换错位；
+- 正确做法是：改完 `template.html` 立刻跑 `python make.py`，看第 2 步卡在哪个锚点，
+  再把该锚点同步更新到 `_reskin_landing.py` 里。
+
+## 五、基准值（判断是否正常）
+
+| 指标 | 正常值 |
+|---|---|
+| `index.html` 大小 | **557,636 字节** |
+| `index.html` md5（跳过时间戳） | `4e964cc5dbcd306bb36612c3164d2dae` |
+| 数据条数 | 315 |
+| 行数 | 838 |
+
+`generatedAt` 每次构建都会变成当前时间，所以 md5 必然变化 ——
+比对时请先把 `"generatedAt": "..."` 替换成固定值再算。
+
+若重建后大小偏离 557,636 超过几十字节，说明某步替换数量对不上，需要排查。
+
+## 六、数据层
+
+`source/assignments.csv`：315 行，UTF-8 **with BOM**（Excel 兼容），列名是中文。
+`build.py` 顶部的 `cols` 字典是列名 ↔ 内部字段的映射，改表头必须同步改这里。
+
+`data/assignments.jsonl`：**权威主数据**，一行一篇，含 CSV 里没有的
+`sampleAnchor` / `textQuality` 等字段。历史纪律是"先改 jsonl，再派生 csv"，
+但当前构建链只读 CSV。若两者冲突，以 jsonl 为准，并同步回 CSV。
+
+`data/taxonomy.draft.json`：正式分类树（8 个一级，含 extensionPolicy）。
+`data/manifest.json`：分类分布统计快照。
+
+## 七、常见任务
+
+- **改页面标题 / 介绍语** → 搜 `template.html`
+- **加一篇教程** → CSV 加一行，`seq` 取当前最大值 +1，必填：标题/作者/平台/原链接/新一级/新二级
+- **删一篇** → CSV 删行（`seq` 不要重排，留空号无妨）
+- **调整分类** → 改该行的 新一级/新二级/新三级，注意与 `taxonomy.draft.json` 保持一致
+- **换配色** → 改 `_recolor_miku.py` / `_recolor_miku_dark.py` 里的颜色映射表
+- **加一段 CSS** → 优先加在 `template.html` 的 `</style>` 之前，再跑 make.py 看第 2 步是否还通得过
+
+## 八、禁止事项
+
+1. 直接编辑 `index.html` 或任何中间产物
+2. 删除/重命名中间产物的固定文件名
+3. 删掉脚本里的 `assert` 校验来"让它跑通"
+4. 把 `.bak-*` 备份文件、`node_modules`、285 MB 的正文仓库（`MMDYBK-main`）搬进本仓库
+5. 未经用户同意就 push（推送即触发线上部署）
+
+## 九、发布
+
+```bash
+git add .
+git commit -m "..."
+git push
+```
+
+推送后 Cloudflare Pages 自动部署，约 1–2 分钟生效。
+
+## 十、来源
+
+本工程从 `D:\千问\Qoder\MMD相关\` 迁移而来，只保留了重建站点所必需的部分。
+原始目录里还有 285 MB 的教程正文仓库、上游 xlsx 表、历史对话记录等，如需查阅可回原处找。
