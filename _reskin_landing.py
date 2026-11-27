@@ -53,13 +53,13 @@ def main():
     html = must_replace(
         html,
         '<meta name="description" content="MMDYBK 教程分类 · 全量 315 篇离线审阅页：可按一级/二级/三级/类型/置信度/状态筛选，逐篇看证据与分类理由，并做同意/待定/改一下标记（存本机、可导出）。">',
-        '<meta name="description" content="MMD 个人向学习目录 · 315 篇 MMD 教程索引：按入门 / 渲染 / MME / 模型等分类筛选，只收录原文链接，不提供下载。">',
+        '<meta name="description" content="MMD 个人向学习目录 · 316 篇 MMD 教程索引：按入门 / 渲染 / MME / 模型等分类筛选，只收录原文链接，不提供下载。">',
         "meta description",
     )
     html = must_replace(
         html,
         "<title>MMDYBK 分类审阅 · 全量 315 篇 · 离线</title>",
-        "<title>MMD 个人向学习目录 · 315 篇教程索引</title>",
+        "<title>MMD 个人向学习目录 · 316 篇教程索引</title>",
         "title",
     )
 
@@ -80,6 +80,19 @@ def main():
     </div>""")
     html = must_replace(html, old_brand, new_brand, "brand")
 
+    # ---- 2b. 去掉审阅页专用的三个状态标签（离线审阅 / 未发布 / 不改 xlsx / 站点）----
+    html = must_replace(
+        html,
+        crlf("""    <div class="topbar-meta">
+      <span class="pill"><span class="live-dot" aria-hidden="true"></span>离线审阅</span>
+      <span class="pill gray">未发布</span>
+      <span class="pill gray">不改 xlsx / 站点</span>
+    </div>
+"""),
+        "",
+        "topbar-meta（三个状态标签）",
+    )
+
     # ---- 3. hero ----
     old_hero = crlf("""  <section class="hero" aria-labelledby="pageTitle">
     <div class="eyebrow">REVIEW · 315 TUTORIALS</div>
@@ -95,10 +108,10 @@ def main():
     </div>
     <div class="lead">
       <p class="hello">大家好！可以叫我<strong>芋泥</strong>，B 站 id：<a class="credit" href="https://space.bilibili.com/3546784043371471" target="_blank" rel="noopener">芋芋泥泥布布丁</a></p>
-      <p>制作本站点的初衷，是为了帮助希望进行 MMD 创作却不知所措的萌新找到方向，同时也制作一个方便 MMDer 查询、查漏的目录。</p>
+      <p>制作本站点的初衷，是为了帮助希望进行 MMD 创作却不知所措的萌新找到方向，同时也制作一个方便 MMDer 查询、查漏的目录。<strong>本站点推荐在电脑端浏览。</strong></p>
       <p>萌新可以从<strong>「入门 - 基本知识与操作」</strong>中的视频看起，然后结合「入门」下其他的分级和文章学习。你不需要全部仔细看完，选择一两个入门教程认真看，其他的专栏点开扫一眼，你应该能够理解自己接下来想要看什么 / 做什么。</p>
       <p>本站点只提供使用 MikuMikuDance 本体制作的 MMD 相关教程。<strong>只提供原文链接，不提供原文。</strong></p>
-      <p>本站点的建站、页面渲染、抓取标题等相关工作由 AI 完成；内容收集工作由本人、ElyMeteor、星辕枫，与本人大量使用 MMD-YBK 的内容完成（见下方鸣谢）；检查内容、细化分类由本人完成。由于本人水平十分有限，分类必然出现纰漏，因此留下了<strong>审查痕迹与导出意见</strong>的途径，供各位参考使用。</p>
+      <p>本站点的网页初稿、页面渲染、抓取标题等相关工作由 AI 完成；内容收集工作由本人、ElyMeteor、星辕枫在此，与本人大量使用 MMD-YBK 的内容完成（见下方鸣谢）；检查内容、细化分类由本人完成；建站相关部分感谢YU4106的协助，也感谢流殇晓萤_给出的宝贵意见。由于本人水平十分有限，分类与收集必然出现纰漏，因此留下了审查痕迹与导出意见的途径，供各位参考使用。</p>
       <p class="thanks">特别鸣谢：每一位出现在本站的创作者！</p>
       <p class="thanks">鸣谢：<a class="credit" href="https://mmdybk.vercel.app/" target="_blank" rel="noopener">MMD-YBK</a></p>
       <details class="origin">
@@ -214,7 +227,7 @@ def main():
     html = must_replace(
         html,
         crlf("renderOverview();\n"),
-        crlf("renderOverview();\nconst _ec=document.getElementById('eyebrowCount'); if(_ec) _ec.textContent=records.length;  // 篇数跟随数据\ndocument.title='MMD 个人向学习目录 · '+records.length+' 篇教程索引';  // 标签页标题跟随数据\n"),
+        crlf("renderOverview();\nconst _ec=document.getElementById('eyebrowCount'); if(_ec) _ec.textContent=records.length;  // 篇数跟随数据\nconst _tn=document.getElementById('treeNote'); if(_tn) _tn.textContent='全量 · '+records.length+' 篇';  // 侧栏计数跟随数据\ndocument.title='MMD 个人向学习目录 · '+records.length+' 篇教程索引';  // 标签页标题跟随数据\n"),
         "eyebrow count",
     )
 
